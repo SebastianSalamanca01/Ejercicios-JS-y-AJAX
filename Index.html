@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .ejercicio {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .resultado {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ejercicios de JavaScript</h1>
+
+    <!-- Ejercicio 1: Palíndromo -->
+    <div class="ejercicio">
+        <h2>1. Detector de Palíndromos</h2>
+        <input type="text" id="palindromoInput" placeholder="Ingresa una palabra o frase">
+        <button onclick="verificarPalindromo()">Verificar</button>
+        <div id="palindromoResultado" class="resultado"></div>
+    </div>
+
+    <!-- Ejercicio 2: Número mayor -->
+    <div class="ejercicio">
+        <h2>2. Comparador de Números</h2>
+        <input type="number" id="numero1" placeholder="Primer número">
+        <input type="number" id="numero2" placeholder="Segundo número">
+        <button onclick="compararNumeros()">Comparar</button>
+        <div id="comparacionResultado" class="resultado"></div>
+    </div>
+
+    <!-- Ejercicio 3: Vocales que aparecen -->
+    <div class="ejercicio">
+        <h2>3. Vocales en una Frase</h2>
+        <input type="text" id="fraseVocales" placeholder="Ingresa una frase" style="width: 300px;">
+        <button onclick="mostrarVocales()">Mostrar Vocales</button>
+        <div id="vocalesResultado" class="resultado"></div>
+    </div>
+
+    <!-- Ejercicio 4: Conteo de vocales -->
+    <div class="ejercicio">
+        <h2>4. Contador de Vocales</h2>
+        <input type="text" id="fraseContador" placeholder="Ingresa una frase" style="width: 300px;">
+        <button onclick="contarVocales()">Contar Vocales</button>
+        <div id="contadorResultado" class="resultado"></div>
+    </div>
+
+    <!-- Enlace a la página AJAX -->
+    <div class="ejercicio">
+        <h2>Ejercicios AJAX</h2>
+        <a href="ajax.html" style="display: inline-block; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 4px;">
+            Ir a Ejercicios AJAX
+        </a>
+    </div>
+
+    <script>
+        // Ejercicio 1: Detector de Palíndromos
+        function verificarPalindromo() {
+            const texto = document.getElementById('palindromoInput').value;
+            const resultado = document.getElementById('palindromoResultado');
+            
+            if (!texto) {
+                resultado.innerHTML = '<span style="color: red;">Por favor ingresa un texto</span>';
+                return;
+            }
+            
+            // Limpiar el texto: quitar espacios y convertir a minúsculas
+            const textoLimpio = texto.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const textoReverso = textoLimpio.split('').reverse().join('');
+            
+            if (textoLimpio === textoReverso) {
+                resultado.innerHTML = `<span style="color: green;">"${texto}" ES un palíndromo ✅</span>`;
+            } else {
+                resultado.innerHTML = `<span style="color: red;">"${texto}" NO es un palíndromo ❌</span>`;
+            }
+        }
+
+        // Ejercicio 2: Comparador de Números
+        function compararNumeros() {
+            const num1 = parseFloat(document.getElementById('numero1').value);
+            const num2 = parseFloat(document.getElementById('numero2').value);
+            const resultado = document.getElementById('comparacionResultado');
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                resultado.innerHTML = '<span style="color: red;">Por favor ingresa ambos números</span>';
+                return;
+            }
+            
+            if (num1 > num2) {
+                resultado.innerHTML = `El número mayor es: <strong>${num1}</strong>`;
+            } else if (num2 > num1) {
+                resultado.innerHTML = `El número mayor es: <strong>${num2}</strong>`;
+            } else {
+                resultado.innerHTML = 'Ambos números son <strong>iguales</strong>';
+            }
+        }
+
+        // Ejercicio 3: Vocales que aparecen
+        function mostrarVocales() {
+            const frase = document.getElementById('fraseVocales').value;
+            const resultado = document.getElementById('vocalesResultado');
+            
+            if (!frase) {
+                resultado.innerHTML = '<span style="color: red;">Por favor ingresa una frase</span>';
+                return;
+            }
+            
+            const vocalesEncontradas = new Set();
+            const vocales = 'aeiouáéíóú';
+            
+            for (let letra of frase.toLowerCase()) {
+                if (vocales.includes(letra)) {
+                    vocalesEncontradas.add(letra);
+                }
+            }
+            
+            if (vocalesEncontradas.size === 0) {
+                resultado.innerHTML = 'No se encontraron vocales en la frase';
+            } else {
+                const vocalesArray = Array.from(vocalesEncontradas).sort();
+                resultado.innerHTML = `Vocales encontradas: <strong>${vocalesArray.join(', ')}</strong>`;
+            }
+        }
+
+        // Ejercicio 4: Conteo de vocales
+        function contarVocales() {
+            const frase = document.getElementById('fraseContador').value;
+            const resultado = document.getElementById('contadorResultado');
+            
+            if (!frase) {
+                resultado.innerHTML = '<span style="color: red;">Por favor ingresa una frase</span>';
+                return;
+            }
+            
+            const contador = {
+                'a': 0, 'e': 0, 'i': 0, 'o': 0, 'u': 0,
+                'á': 0, 'é': 0, 'í': 0, 'ó': 0, 'ú': 0
+            };
+            
+            for (let letra of frase.toLowerCase()) {
+                if (letra in contador) {
+                    contador[letra]++;
+                }
+            }
+            
+            let html = '<strong>Conteo de vocales:</strong><br>';
+            let total = 0;
+            
+            for (let vocal in contador) {
+                if (contador[vocal] > 0) {
+                    html += `${vocal}: ${contador[vocal]}<br>`;
+                    total += contador[vocal];
+                }
+            }
+            
+            html += `<br><strong>Total de vocales: ${total}</strong>`;
+            resultado.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
